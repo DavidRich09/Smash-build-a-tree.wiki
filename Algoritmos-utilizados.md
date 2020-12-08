@@ -20,6 +20,10 @@ Este algoritmo fue implementando para crear un array con los nodos insertados ad
             } 
             else{                
                 switch (profundidad) {
+                    case 0:
+                        for (int i = 0; i < 15; i++){
+                            add(0);
+                        }   break;
                     case 1:
                         for (int i = 0; i < 7; i++){
                             add(0);
