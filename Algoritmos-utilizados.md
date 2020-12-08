@@ -1,4 +1,4 @@
-Este algoritmo fue implementando para crear un array con los nodos insertados además de rellenar los campos del árbol de profundidad 3 donde no haya un nodo dicho campo se rellena con un 0, así de esta forma generamos un array donde se puede representar un árbol el cual se recorrido de manera preorder. Dicho algoritmo fue pensado solo para los árboles de tipo bst, avl y splay.
+Este algoritmo fue implementando para crear un array con los nodos insertados además de rellenar los campos del árbol de profundidad 3 donde no haya un nodo dicho campo se rellena con un 0, así de esta forma generamos un array donde se puede representar un árbol el cual se recorrido de manera preorder. Dicho algoritmo fue pensado solo para los árboles de tipo BST, AVL y Splay.
 ```
     // This method mainly calls preorderRec() 
     void preorder()  
