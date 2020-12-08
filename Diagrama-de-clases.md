@@ -1,0 +1,1 @@
+![](https://github.com/DavidRich09/Smash-build-a-tree/blob/main/Diagrama%20en%20blanco.png)
