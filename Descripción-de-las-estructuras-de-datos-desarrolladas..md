@@ -1,6 +1,5 @@
 Para este proyecto, las estructuras de datos utilizadas fueron los 4 árboles con que trabaja el juego; BST, AVL, BTrees y Splay. Como la idea del juego es construir árboles, la función de mayor importancia para cada árbol fue el "insert", pero la manera en que se insertaban elementos variaba dependiendo del árbol. 
-
-
+### Sup
 ## BST
 
 Los árboles BST permiten búsquedas de números, porque son ordenados con base en los valores de sus nodos, donde siempre se encontrarán los nodos más grandes a la derecha y los nodos más pequeños a la izquierda. Esto porque la naturaleza de los BST es que partiendo de un nodo padre, el valor de su hijo izquierdo debe ser menor que el valor del padre, el hijo derecho debe ser mayor que el valor del padre y no hay nodos con valores repetidos. Debido a esto, cuando se inserta un elemento, se necesita una función que refleje esta naturaleza.
