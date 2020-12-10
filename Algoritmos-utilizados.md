@@ -1,13 +1,10 @@
 Este algoritmo fue implementando para crear un array con los nodos insertados además de rellenar los campos del árbol de profundidad 3 donde no haya un nodo dicho campo se rellena con un 0, así de esta forma generamos un array donde se puede representar un árbol el cual se recorrido de manera preorder. Dicho algoritmo fue pensado solo para los árboles de tipo BST, AVL y Splay.
 ```
-    // This method mainly calls preorderRec() 
     void preorder()  
     {  
          preorderRec(root,0);  
     } 
   
-    // A utility function to  
-    // do preorder traversal of a tree
     void preorderRec(Node root, int profundidad) { 
         if (profundidad < 4){
             if (root != null) {  
@@ -15,7 +12,6 @@ Este algoritmo fue implementando para crear un array con los nodos insertados ad
                 add(root.key); 
                 preorderRec(root.left,profundidad + 1);             
                 preorderRec(root.right, profundidad +1); 
-                //return root.key;
 
             } 
             else{                
@@ -39,6 +35,11 @@ Este algoritmo fue implementando para crear un array con los nodos insertados ad
             }
         }
     }  
+
+    void add(int element){
+        array[index] = element;
+        index ++;
+    }
 ```
 Este método de la clase BST, AVL, SPLAY y B es el cual se encarga de mostrar el árbol que el jugador este construyendo en la partida, recibe como parámetro un int[] el cual consta de los nodos activos, el cual lo genera el algoritmo anterior y en un for recorre los hijos del Árbol y activa los nodos de las posiciones que el array indique.
 ```
