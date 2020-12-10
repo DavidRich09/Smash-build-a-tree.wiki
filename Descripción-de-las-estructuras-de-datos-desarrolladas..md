@@ -89,7 +89,9 @@ Finalmente, se evalua el balance del nuevo nodo, en caso de que desbalancee el �
     } 
 ```
 
+
 BTree here
+
 
 Finalmente, los árboles Splay funcionan con base en localidad, es decir, en acceso frecuente. Estos árboles se especializan en minimizar tiempo de acceso a nodos recientes, y no se preocupan por el balanceo de sí mismo como lo hace el AVL. La manera que funciona es que cuando se inserta o accesa un elemento, ese elemento se convierte en la raíz del árbol, para que en caso de que se vuelva a accesar, será el primer elemento que es revisado y así se minimiza tiempos de búsqueda. En la inserción de elementos, para lograr que sea la nueva raíz, se deben hacer ciertas rotaciones, denominados Zig, Zig-Zag, y Zig-Zig. Cada uno se aplica dependiendo del caso de inserción y la forma del árbol.
 
