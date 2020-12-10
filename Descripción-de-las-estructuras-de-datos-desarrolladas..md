@@ -33,11 +33,58 @@ Node insertRec(Node root, int key)
 
 Esto ocurre de tal forma que las comparaciones continúan infinitamente hasta que el elemento se encuentre en el lugar apropiado para quedar, donde el elemento se retorna, lo cual indica que la función ha terminado. En caso de que el elemento ya exista en el árbol, la función no entra a ningun if y la función termina temprano.
 
-Los árboles AVL funcionan como los árboles BST, pero con una condición más. Al igual que los BST, se requiere que partiendo de un nodo padre, el hijo izquierdo sea menor que el padre y que el hijo derecho sea mayor, además, tampoco se repiten valores. Lo que diferencia los árboles AVL de los árboles BST es su factor "balance", donde cada elemento tiene un factor balance que varía entre -1 y 1. Este factor se calcula cuando tomas la cantidad de elementos que un nodo tiene a su derecha, y le restas la cantidad de elementos que tiene a su izquierda. Si algún nodo tiene un valor afuera del rango de -1 a 1, se dice que el árbol está desbalanceado. Para balancear un árbol de nuevo, hay que aplicar rotaciones simples o dobles, dependiendo del caso del desbalanceo. 
+
+Los árboles AVL funcionan como los árboles BST, pero con una condición más. Al igual que los BST, se requiere que partiendo de un nodo padre, el hijo izquierdo sea menor que el padre y que el hijo derecho sea mayor, además, tampoco se repiten valores. Lo que diferencia los árboles AVL de los árboles BST es su factor "balance", donde cada elemento tiene un factor balance que varía entre -1 y 1. Este factor se calcula cuando tomas el nivel más bajo al que llegan los elementos a la derecha del nodo, y le restas el nivel más bajo al que llegan los elementos a la izquierda del árbol. Si algún nodo tiene un valor afuera del rango de -1 a 1, se dice que el árbol está desbalanceado. Para balancear un árbol de nuevo, hay que aplicar rotaciones simples o dobles, dependiendo del caso del desbalanceo. 
 
 La función insert de AVL funciona por 3 pasos para cumplir con cada uno de estos requerimientos del árbol.
-
+Primero, se inserta el elemento igual a como se insertaría en un árbol BST:
+```
+Node insert(Node node, int key) {
+        if (node == null)
+            return (new Node(key)); 
+  
+        if (key < node.key) 
+            node.left = insert(node.left, key); 
+        else if (key > node.key) 
+            node.right = insert(node.right, key); 
+        else 
+            return node; 
+  
 ```
 
+Luego, se actualiza la altura del nodo que se acaba de insertar
+```
+        node.height = 1 + max(height(node.left), 
+                              height(node.right)); 
 ```
 
+Para finalmente evaluar el balance del nuevo nodo, a ver si desbalancea el árbol, y en caso de que sí, que haga las rotaciones necesarias para volver a balancear el árbol nuevamente. 
+```
+        int balance = getBalance(node); 
+
+        if (balance > 1 && key < node.left.key) 
+            return rightRotate(node); 
+  
+        if (balance < -1 && key > node.right.key) 
+            return leftRotate(node); 
+  
+        if (balance > 1 && key > node.left.key) { 
+            node.left = leftRotate(node.left); 
+            return rightRotate(node); 
+        } 
+  
+        if (balance < -1 && key < node.right.key) { 
+            node.right = rightRotate(node.right); 
+            return leftRotate(node); 
+        } 
+  
+        return node; 
+    }
+
+    int getBalance(Node N) { 
+        if (N == null) 
+            return 0; 
+  
+        return height(N.left) - height(N.right); 
+    } 
+```
