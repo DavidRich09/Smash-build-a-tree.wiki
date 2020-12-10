@@ -58,7 +58,7 @@ Luego, se actualiza la altura del nodo que se acaba de insertar
                               height(node.right)); 
 ```
 
-Para finalmente evaluar el balance del nuevo nodo, a ver si desbalancea el árbol, y en caso de que sí, que haga las rotaciones necesarias para volver a balancear el árbol nuevamente. 
+Finalmente, se evalua el balance del nuevo nodo, en caso de que desbalancee el árbol, la función hace las rotaciones necesarias para volver a restaurar el balance del árbol.
 ```
         int balance = getBalance(node); 
 
@@ -88,3 +88,36 @@ Para finalmente evaluar el balance del nuevo nodo, a ver si desbalancea el árbo
         return height(N.left) - height(N.right); 
     } 
 ```
+
+BTree here
+
+Finalmente, los árboles Splay funcionan con base en localidad, es decir, en acceso frecuente. Estos árboles se especializan en minimizar tiempo de acceso a nodos recientes, y no se preocupan por el balanceo de sí mismo como lo hace el AVL. La manera que funciona es que cuando se inserta o accesa un elemento, ese elemento se convierte en la raíz del árbol, para que en caso de que se vuelva a accesar, será el primer elemento que es revisado y así se minimiza tiempos de búsqueda. En la inserción de elementos, para lograr que sea la nueva raíz, se deben hacer ciertas rotaciones, denominados Zig, Zig-Zag, y Zig-Zig. Cada uno se aplica dependiendo del caso de inserción y la forma del árbol.
+
+```
+public void insert(int ele)
+     {
+         SplayNode z = root;
+         SplayNode p = null;
+         while (z != null)
+         {
+             p = z;
+             if (ele > p.element)
+                 z = z.right;
+             else
+                 z = z.left;
+         }
+         z = new SplayNode();
+         z.element = ele;
+         z.parent = p;
+         if (p == null)
+             root = z;
+         else if (ele > p.element)
+             p.right = z;
+         else
+             p.left = z;
+         Splay(z);
+         count++;
+     }
+```
+
+
